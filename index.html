@@ -1,66 +1,22 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الحرف ث بالواقع المعزز</title>
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
-<style>
- html,body{margin:0;height:100%;font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif;background:#fff1f7;color:#333}
- #top{text-align:center;padding:8px 12px 0}
- h1{margin:6px 0 2px;font-size:22px;color:#c2185b}
- #top p{margin:2px 0;font-size:15px;line-height:1.5}
- model-viewer{width:100%;height:calc(100vh - 118px);background:transparent;--poster-color:transparent}
- .bar{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;align-items:center;gap:10px;pointer-events:none}
- .bar button,#arbtn{pointer-events:auto;border:0;border-radius:40px;font:inherit;font-weight:700;font-size:19px;padding:13px 22px;color:#fff;background:#c2185b;box-shadow:0 4px 0 #7d0f3a}
- .bar button.sec{background:#fff;color:#c2185b;border:3px solid #ff7eb6;box-shadow:none;padding:10px 16px;font-size:16px}
- #stepname{pointer-events:none;background:#fff;color:#c2185b;border-radius:20px;padding:8px 14px;font-weight:700;font-size:16px;border:2px solid #ff7eb6;min-width:70px;text-align:center}
- #arbtn{position:absolute;top:10px;right:10px;background:#e01616;box-shadow:0 4px 0 #8f0c0c;z-index:5}
- #hint{position:absolute;top:60px;left:0;right:0;text-align:center;font-size:15px;color:#555;pointer-events:none;display:none}
- model-viewer[ar-status="session-started"] #hint{display:block}
- #fallback{display:block;text-align:center;margin:4px 12px 0;font-size:13px;color:#777}
-</style>
-</head>
-<body>
-<div id="top"><h1>الحرف ث: الحركات ومكانه والثعلب</h1><p>اضغطي «افتحي في AR»، حطّي المجسم على الأرض، وبعدين استخدمي زراير التالي والسابق.</p></div>
-<model-viewer id="mv" alt="الحرف ث" ar ar-modes="webxr" ar-scale="auto" ar-placement="floor" camera-controls shadow-intensity="1" interaction-prompt="none" camera-orbit="0deg 78deg 2.3m" camera-target="0 0.45 0" animation-name="sequence">
- <button id="arbtn" slot="ar-button">افتحي في AR</button>
- <div id="loading" style="position:absolute;top:45%;left:0;right:0;text-align:center;font-size:18px;color:#c2185b">جاري تحميل المجسم...</div>
- <div id="hint">حركي الموبايل ببطء ناحية الأرض، واضغطي لتثبيت المجسم. صباعين = تدوير وتكبير.</div>
- <div class="bar">
-  <button id="next">التالي ◀</button>
-  <div id="stepname">1 / 8</div>
-  <button id="prev" class="sec">▶ السابق</button>
- </div>
-</model-viewer>
-<script>
- var mv=document.getElementById('mv');
- Promise.all(['v0.txt','v1.txt','v2.txt'].map(function(f){return fetch(f).then(function(r){return r.text()})})).then(function(a){
-  var b=atob(a.join('').replace(/\s+/g,'')); var u=new Uint8Array(b.length); for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
-  mv.src=URL.createObjectURL(new Blob([u],{type:'model/gltf-binary'}));
- }).catch(function(){document.getElementById('loading').textContent='حصل خطأ في التحميل، حدّثي الصفحة.'});
- mv.addEventListener('load',function(){document.getElementById('loading').style.display='none'});
- var _x=document.getElementById('mv');
- var starts=[0,4,8,12,16,20,24,28];
- var names=['الفتحة','الضمة','الكسرة','السكون','ث أول الكلمة','ث وسط الكلمة','ث آخر الكلمة','الحرف والثعلب'];
- var cur=0, auto=false;
- function show(i){
-  cur=(i+8)%8; auto=false;
-  mv.pause(); mv.currentTime=starts[cur]+0.2;
-  document.getElementById('stepname').textContent=(cur+1)+' / 8  '+names[cur];
-  if(cur==7) mv.play();
- }
- document.getElementById('next').onclick=function(){show(cur+1)};
- document.getElementById('prev').onclick=function(){show(cur-1)};
- // keep last step looping inside its own part, and freeze other steps
- setInterval(function(){
-  if(auto) return;
-  var t=mv.currentTime;
-  if(cur==7){ if(t<27.9||t>39.7) mv.currentTime=28.2; }
-  else if(t>starts[cur]+3.9||t<starts[cur]-0.1){ mv.pause(); mv.currentTime=starts[cur]+0.2; }
- },100);
- mv.addEventListener('load',function(){ show(0); window.__ready=1; });
- var q=new URLSearchParams(location.search); if(q.has('s')) mv.addEventListener('load',function(){show(+q.get('s'))});
-</script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>الحرف ث بالكاميرا</title>
+<style>body{margin:0;font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif;background:#fff1f7;color:#333;text-align:center;padding:16px}
+h1{color:#c2185b;font-size:24px;margin:8px 0}p{font-size:16px;line-height:1.6;margin:6px 0}
+a{display:block;text-decoration:none;border-radius:16px;margin:10px auto;max-width:420px;font-weight:700}
+.main{background:#e01616;color:#fff;font-size:22px;padding:18px;box-shadow:0 4px 0 #8f0c0c}
+.st{background:#fff;color:#c2185b;border:3px solid #ff7eb6;font-size:18px;padding:12px}
+.st b{display:inline-block;background:#c2185b;color:#fff;border-radius:50%;width:28px;height:28px;line-height:28px;margin-left:8px}
+.sec{background:#eee;color:#555;font-size:15px;padding:10px}</style></head><body>
+<h1>الحرف ث بالكاميرا</h1>
+<p>اضغطي الزر الأحمر عشان الكاميرا تفتح والمجسم يظهر قدامك في الأوضة (من Chrome على الأندرويد).</p>
+<a class="main" href="intent://arvr.google.com/scene-viewer/1.0?file=https://thaa-ar-letters.github.io/thaa-ar/3-thaalab2.glb&mode=ar_preferred&title=%D8%A7%D9%84%D8%AD%D8%B1%D9%81%20%D8%AB&resizable=true#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=https%3A//thaa-ar-letters.github.io/thaa-ar/controls.html;end;">📷 افتحي الكاميرا: كل الخطوات ورا بعض</a>
+<p>أو افتحي كل خطوة لوحدها بالكاميرا، وارجعي واختاري اللي بعدها:</p>
+<a class="st" href="intent://arvr.google.com/scene-viewer/1.0?file=https://thaa-ar-letters.github.io/thaa-ar/12-step1.glb&mode=ar_preferred&title=%D8%A7%D9%84%D9%81%D8%AA%D8%AD%D8%A9&resizable=true#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=https%3A//thaa-ar-letters.github.io/thaa-ar/controls.html;end;"><b>1</b> الفتحة</a>
+<a class="st" href="intent://arvr.google.com/scene-viewer/1.0?file=https://thaa-ar-letters.github.io/thaa-ar/17-step2.glb&mode=ar_preferred&title=%D8%A7%D9%84%D8%B6%D9%85%D8%A9&resizable=true#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=https%3A//thaa-ar-letters.github.io/thaa-ar/controls.html;end;"><b>2</b> الضمة</a>
+<a class="st" href="intent://arvr.google.com/scene-viewer/1.0?file=https://thaa-ar-letters.github.io/thaa-ar/20-step3.glb&mode=ar_preferred&title=%D8%A7%D9%84%D9%83%D8%B3%D8%B1%D8%A9&resizable=true#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=https%3A//thaa-ar-letters.github.io/thaa-ar/controls.html;end;"><b>3</b> الكسرة</a>
+<a class="st" href="intent://arvr.google.com/scene-viewer/1.0?file=https://thaa-ar-letters.github.io/thaa-ar/15-step4.glb&mode=ar_preferred&title=%D8%A7%D9%84%D8%B3%D9%83%D9%88%D9%86&resizable=true#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=https%3A//thaa-ar-letters.github.io/thaa-ar/controls.html;end;"><b>4</b> السكون</a>
+<a class="st" href="intent://arvr.google.com/scene-viewer/1.0?file=https://thaa-ar-letters.github.io/thaa-ar/21-step5.glb&mode=ar_preferred&title=%D8%AB%20%D8%A3%D9%88%D9%84%20%D8%A7%D9%84%D9%83%D9%84%D9%85%D8%A9%20%28%D8%AB%D9%8E%D9%88%D9%92%D8%A8%29&resizable=true#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=https%3A//thaa-ar-letters.github.io/thaa-ar/controls.html;end;"><b>5</b> ث أول الكلمة (ثَوْب)</a>
+<a class="st" href="intent://arvr.google.com/scene-viewer/1.0?file=https://thaa-ar-letters.github.io/thaa-ar/22-step6.glb&mode=ar_preferred&title=%D8%AB%20%D9%88%D8%B3%D8%B7%20%D8%A7%D9%84%D9%83%D9%84%D9%85%D8%A9%20%28%D8%A3%D9%8E%D8%AB%D9%8E%D8%B1%29&resizable=true#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=https%3A//thaa-ar-letters.github.io/thaa-ar/controls.html;end;"><b>6</b> ث وسط الكلمة (أَثَر)</a>
+<a class="st" href="intent://arvr.google.com/scene-viewer/1.0?file=https://thaa-ar-letters.github.io/thaa-ar/27-step7.glb&mode=ar_preferred&title=%D8%AB%20%D8%A2%D8%AE%D8%B1%20%D8%A7%D9%84%D9%83%D9%84%D9%85%D8%A9%20%28%D8%AD%D9%8E%D8%AF%D9%90%D9%8A%D8%AB%29&resizable=true#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=https%3A//thaa-ar-letters.github.io/thaa-ar/controls.html;end;"><b>7</b> ث آخر الكلمة (حَدِيث)</a>
+<a class="st" href="intent://arvr.google.com/scene-viewer/1.0?file=https://thaa-ar-letters.github.io/thaa-ar/29-step8.glb&mode=ar_preferred&title=%D8%A7%D9%84%D8%AD%D8%B1%D9%81%20%2B%20%D8%A7%D9%84%D8%AB%D8%B9%D9%84%D8%A8%20%2B%20%D8%AB%D8%B9%D9%84%D8%A8&resizable=true#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=https%3A//thaa-ar-letters.github.io/thaa-ar/controls.html;end;"><b>8</b> الحرف + الثعلب + ثعلب</a>
+<a class="sec" href="controls.html">نسخة بأزرار التالي والسابق (تجريبية)</a>
+</body></html>
